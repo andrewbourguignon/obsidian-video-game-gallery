@@ -1,0 +1,9 @@
+{
+  "author": "Muse",
+  "description": "A gallery for your video game notes, with each game's cover under its console's coloured top bar.",
+  "id": "video-game-gallery",
+  "isDesktopOnly": false,
+  "minAppVersion": "1.0.0",
+  "name": "Video Game Gallery",
+  "version": "1.2.10"
+}

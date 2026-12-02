@@ -1,0 +1,592 @@
+.mg-container {
+  padding: 16px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.mg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.mg-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mg-tab {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.mg-tab:hover {
+  background: var(--background-modifier-hover);
+}
+
+.mg-tab-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
+}
+
+.mg-new-btn {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
+  font-weight: 600;
+}
+
+.mg-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.mg-search {
+  min-width: 170px;
+}
+
+.mg-select {
+  font-size: 13px;
+}
+
+.mg-count {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 4px 0 12px 2px;
+}
+
+.mg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 16px;
+}
+
+.mg-empty {
+  color: var(--text-muted);
+  grid-column: 1 / -1;
+  padding: 24px 4px;
+}
+
+.mg-card {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.mg-card:hover {
+  border-color: var(--interactive-accent);
+}
+
+.mg-poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: var(--background-primary-alt);
+}
+
+.mg-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mg-poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+.mg-poster-fallback-title {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 17px;
+  text-align: center;
+  line-height: 1.35;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.mg-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.mg-poster-btn {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
+  border: none;
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  /* v1.0.4: always visible. Hover-only hid the pencil on bad
+     covers, so there was no discoverable way to remove them. */
+  opacity: 1;
+}
+
+.mg-poster:hover .mg-poster-btn {
+  opacity: 1;
+}
+
+.mg-card-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mg-card-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.mg-prop {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mg-prop-label {
+  color: var(--text-muted);
+  flex: 0 0 62px;
+}
+
+.mg-prop-value {
+  color: var(--text-normal);
+  word-break: break-word;
+}
+
+.mg-status-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.mg-modal-note {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.mg-modal-input {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.mg-modal-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* v1.2.3: Recrop controls in the pencil Cover modal. The preview
+   is the same portrait ratio as the card, so what he drags is
+   what the card shows. touch-action: none lets a finger drag
+   the image instead of scrolling the modal. */
+.gg-recrop-heading {
+  margin: 14px 0 2px;
+  font-size: 13px;
+}
+
+.gg-recrop-preview {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 220px;
+  margin: 8px auto;
+  touch-action: none;
+  cursor: grab;
+  background: var(--background-primary-alt);
+  border-radius: 4px;
+}
+
+.gg-recrop-preview:active {
+  cursor: grabbing;
+}
+
+.gg-recrop-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* v1.2.4: the Recrop preview is a miniature of the card frame.
+   It reuses the card's .gg-frame / .gg-bar / .gg-art classes, so
+   the 36px top bar (platform colour, Digital pill left, short
+   console label right) is identical to the card, and the image
+   sits in the art area below the bar, not under it. The bar
+   never moves when he drags; only the image's object-position
+   changes, inside .gg-art. */
+.gg-recrop-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.gg-recrop-frame .gg-art img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.gg-recrop-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.gg-recrop-row span {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.gg-recrop-slider {
+  flex: 1;
+  min-height: 32px;
+}
+
+.mg-review-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin: 4px 0;
+  cursor: pointer;
+}
+
+.mg-review-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .mg-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .mg-poster-btn {
+    opacity: 1;
+  }
+}
+
+/* Icon-only change button: a small round pencil over the poster corner
+   instead of the wide text pill. Same on desktop and mobile. */
+.mg-poster-btn.mg-icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mg-poster-btn.mg-icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- Video Game Gallery: platform cover frames ---------- */
+/* Everything game-specific is fenced under .gg-root so it cannot
+   spill onto the movie, book, or vinyl cards. v1.1.0: a plain
+   solid top bar in the console's main colour sits above the cover,
+   with the console name as plain text. v1.1.2: the bar is one fixed
+   36px on every card; the card ratio is per console again (DS wide,
+   Game Boy square, PSP tall, N64 wide, Xbox/PlayStation portrait).
+   v1.1.8: DS / 3DS / Game Boy / Game Boy Color / Game Boy Advance
+   are portrait 0.71 in the cover preview, like Xbox / Epic, and
+   their bar labels are the short forms (DS, 3DS, GB, GBC, GBA) so
+   the Digital / Physical pill on the left never cuts off the
+   console name on the right. No CSS rule changed here — the
+   existing max-width: calc(100% - 70px) on .gg-bar-label already
+   leaves room for the pill, and the short labels fit inside it.
+   The poster box takes the console's ratio via --gg-ratio, set per
+   card in JS (aspect-ratio on .mg-poster). */
+
+.gg-root .mg-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.gg-root .mg-poster {
+  /* aspect-ratio is set inline per card from the console template */
+  overflow: hidden;
+  /* v1.1.6: transparent, so no theme background can show as a
+     band at the card edges — the frame + art fill the box. */
+  background: transparent;
+}
+
+/* v1.1.6: COVER, not contain. This is the black-bars fix. The
+   v1.0.4 contain rule showed the whole image letterboxed on a
+   #111 background: landscape Steam headers (460x215) floated
+   in black top/bottom in a portrait card, and DS box art (~1.11
+   wide) floated with blank space left/right in the 1.40-wide
+   art area. With cover the image fills the art area flush to
+   all four edges and the excess is centre-cropped. Tradeoff,
+   A Steam header loses its left/right ends,
+   a DS cover loses a strip top/bottom — no black bars ever. */
+.gg-root .gg-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.gg-root .mg-poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 14px;
+  box-sizing: border-box;
+}
+
+.gg-root .mg-poster-fallback-author {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.gg-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* v1.1.6: transparent, not #111 — no black can show through
+     at any edge. The 36px bar covers the top, the art covers
+     the rest, edge to edge. */
+  background: transparent;
+  overflow: hidden;
+}
+
+/* v1.1.0: one plain solid top bar for every platform, in the
+   console's main colour (--gg-bar-bg), with the console name as
+   plain text (--gg-bar-fg). Bar height is 0.11 of the front
+   panel for every platform. No spines, no frame strips, no
+   corner logos, no full-box overlay. */
+.gg-frame .gg-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  padding: 0;
+  background: var(--gg-bar-bg, var(--gg-accent, #3a3f44));
+  color: var(--gg-bar-fg, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.gg-bar-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: right;
+  height: 100%;
+  /* v1.1.5: leave room for the Digital / Physical pill, which
+     now shares the bar on the left (~70px incl. its 8px offset);
+     long names (NINTENDO GAMECUBE, XBOX SERIES X|S) truncate
+     with an ellipsis instead of sliding under the pill. */
+  max-width: calc(100% - 70px);
+}
+
+/* v1.1.5: Digital / Physical pill INSIDE the 36px bar, left side,
+   EXACTLY like the Movies / Books / Vinyl galleries. Copied verbatim
+   from their .mg-badge rule (Movies styles.css, Books styles.css):
+     position: absolute; top: 8px; left: 8px;
+     background: rgba(0, 0, 0, 0.62); color: #ffffff;
+     font-size: 11px; padding: 2px 8px; border-radius: 999px;
+     letter-spacing: 0.02em; (Books also sets z-index: 3.)
+   No offset at all: top is 8px, not 44px. The badge is a child of
+   .gg-frame (position: relative), the bar is z-index 2 and the badge
+   is z-index 3, so the pill sits on top of the bar, top-left,
+   with the console name right-aligned in the same bar. */
+.gg-type-badge {
+  top: 8px;
+  left: 8px;
+  right: auto;
+  z-index: 3;
+}
+
+/* Art area: below the top bar, for every platform. */
+.gg-frame .gg-art {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* v1.1.6: clip anything the cover crop pushes past the edge,
+     so no image edge can stick out past the box. */
+  overflow: hidden;
+  background: transparent;
+}
+
+/* v1.1.6: cover, not contain — same fix as the .gg-root rule
+   above. The img fills the art area flush to all four edges,
+   centre-cropped. The no-cover fallback keeps its gradient
+   (set inline in JS) and fills the same area edge to edge. */
+.gg-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.gg-art .mg-poster-fallback {
+  width: 100%;
+  height: 100%;
+}
+
+/* v1.0.4: gg-peek removed — it covered the art's right edge. */
+
+.gg-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.gg-frame:hover .gg-arrow {
+  opacity: 1;
+}
+
+.gg-arrow-left {
+  left: 8px;
+}
+
+.gg-arrow-right {
+  right: 8px;
+}
+
+/* v1.1.3/v1.1.5: the "1 / 2" pill stays below the cover, but the
+   Digital / Physical pill is INSIDE the 36px bar, top-left
+   (see .gg-type-badge above). The old .mg-type-badge in the
+   card body is gone. */
+.gg-platform-indicator {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 4px 8px 0;
+  background: var(--background-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* (v1.1.3: .mg-type-badge removed — the Digital / Physical pill
+   is the .mg-badge overlay on the cover now.) */
+
+/* The cover button sits on the art's bottom-right corner. */
+.gg-root .mg-poster-btn {
+  z-index: 5;
+  opacity: 1;
+}
+
+.gg-platform-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: 12px;
+}
+
+.gg-platform-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .gg-root .mg-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .gg-arrow {
+    opacity: 1;
+  }
+  .gg-root .mg-poster-btn {
+    opacity: 1;
+  }
+}
+
